@@ -629,7 +629,7 @@ def _build_submission_notes(row: pd.Series, extra: str = "") -> str:
 
 def build_submission(
     base_dir: Optional[str] = None,
-    vcf_path: str = "/home/molcure/storageB/antoine/mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
+    vcf_path: str = "./mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
     proband_id: Optional[str] = None,
     username: str = "antocad3",
     approach_name: str = "ensemble_without_alignment",
@@ -808,9 +808,9 @@ def build_submission(
 def run(
     method: str = "targeted",
     genes: Any = "default",
-    vcf_path: str = "/home/molcure/storageB/antoine/mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
+    vcf_path: str = "./mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
     out_dir: Optional[str] = None,
-    cache_dir: str = "/home/molcure/storageB/antoine/mva_hackathon/vep",
+    cache_dir: str = "./mva_hackathon/vep",
     skip_vep_if_exists: bool = False,
 ) -> str:
     """
@@ -880,9 +880,9 @@ def run(
     return merged_csv
 
 def run_all(
-    vcf_path: str = "/home/molcure/storageB/antoine/mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
+    vcf_path: str = "./mva_hackathon/data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz",
     base_dir: Optional[str] = None,
-    cache_dir: str = "/home/molcure/storageB/antoine/mva_hackathon/vep",
+    cache_dir: str = "./mva_hackathon/vep",
     skip_vep_if_exists: bool = False,
 ) -> Dict[str, str]:
     """
@@ -922,7 +922,7 @@ if __name__ == "__main__":
     parser.add_argument("--method", choices=["targeted", "global", "all"], default="all", help="Pipeline track method")
     parser.add_argument("--vcf", default="../data/vcf/WGS_EX2312012_HGWCNDSX7.vcf.gz", help="Path to input VCF")
     parser.add_argument("--out-dir", default=None, help="Output directory")
-    parser.add_argument("--cache-dir", default="/home/molcure/storageB/antoine/mva_hackathon/vep", help="VEP cache directory")
+    parser.add_argument("--cache-dir", default="./mva_hackathon/vep", help="VEP cache directory")
     parser.add_argument("--skip-vep-if-exists", action="store_true", help="Skip VEP docker run if output text file exists")
     parser.add_argument("--build-submission", action="store_true", help="Build the hackathon submission CSV from step4_merged.csv after running")
     parser.add_argument("--username", default="antocad3", help="Username prefix for the submission filename")
