@@ -38,7 +38,6 @@ The first run of `python3 track1.py` will automatically:
 - clone the `VEP_plugins` repo,
 - pre-fetch the Phenotypes plugin data,
 
-into the cache directory (default: `/home/molcure/storageB/antoine/mva_hackathon/vep`).
 Subsequent runs skip all of the above if already present.
 
 ## Usage
